@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#111a24"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Renforcement">
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png">
+<title>Mon renforcement</title>
+<link rel="stylesheet" href="style.css?v=4">
+</head>
+<body>
+<main>
+<header><div class="brand"><div class="brand-icon" aria-hidden="true">✦</div><span>Mon renforcement</span></div><button id="sound" class="sound" aria-pressed="true" aria-label="Désactiver les signaux sonores">Son activé</button></header>
+<nav class="tabs" aria-label="Navigation principale">
+<button data-tab="morning" aria-current="page">Routine</button><button data-tab="legs">Jambes</button><button data-tab="trail">Trail</button><button data-tab="tracking">Suivi</button>
+</nav>
+<div id="timer-view">
+<section class="intro"><h1 id="routine-title">Morning Routine</h1><p id="session-summary">15 min · 20 exercices</p></section>
+<div id="routine-switch" class="routine-switch" aria-label="Choisir la routine"><button data-mode="morning" aria-pressed="true" class="active">Haut du corps</button><button data-mode="mobility" aria-pressed="false">Mobilité douce</button></div>
+<p class="routine-hint" id="routine-hint">Ta routine originale · gainage et haut du corps</p>
+<div id="phase-list" class="phases" aria-label="Étapes de la séance">
+<div class="phase on warm"><span>Échauffement</span><strong>3 min</strong></div>
+<div class="phase work"><span>Renforcement</span><strong id="work-duration">10 min</strong></div>
+<div class="phase stretch"><span>Étirements</span><strong>2 min</strong></div>
+</div>
+<section id="round-selector" class="round-selector" aria-label="Nombre de tours de renforcement">
+<div class="round-label"><strong>Tours de renforcement</strong><span>10 min par tour</span></div>
+<div class="round-buttons" role="group" aria-label="Choisir le nombre de tours"><button data-rounds="1" aria-pressed="true" class="active">1</button><button data-rounds="2" aria-pressed="false">2</button><button data-rounds="3" aria-pressed="false">3</button></div>
+</section>
+<section class="timer-card" aria-label="Minuteur">
+<div class="current"><span id="phase" class="phase-name">ÉCHAUFFEMENT</span><span id="exercise-name" class="exercise-name">Cat / Dog Freestyle</span><span id="counter">Exercice 1 sur 6</span></div>
+<div class="timer-ring" id="ring"><div class="clock-face"><span id="clock">00:30</span><span id="status">Prêt à démarrer</span></div></div>
+<div class="controls"><button id="reset" class="side" aria-label="Réinitialiser" title="Réinitialiser"><span aria-hidden="true">↻</span></button><button id="start" class="primary">Démarrer</button><button id="skip" class="side" aria-label="Passer à l'intervalle suivant" title="Intervalle suivant"><span aria-hidden="true">⏭</span></button></div>
+<div class="progress-label"><span>Progression</span><strong id="elapsed">00:00 / 15:00</strong></div>
+<div class="progress"><div id="bar"></div></div>
+<div class="next"><span>À suivre</span><strong id="next">Child to Cobra · 30 s</strong></div>
+</section>
+<section id="ratio-settings" class="settings"><div class="section-head"><h2>Effort & repos</h2><span>1 min / exercice</span></div>
+<div class="split"><div><span>Effort</span><strong id="effortText">40<span>s</span></strong></div><div class="rest"><span>Repos</span><strong id="restText">20<span>s</span></strong></div></div>
+<input id="ratio" type="range" min="5" max="55" step="1" value="40" aria-label="Durée d'effort en secondes">
+<div class="presets"><button data-effort="30">30 / 30</button><button data-effort="40">40 / 20</button><button data-effort="45">45 / 15</button><button data-effort="50">50 / 10</button></div>
+<p id="settings-note">Tes réglages sont enregistrés sur cet appareil.</p>
+</section>
+<footer>Garde l’application ouverte pendant la séance pour entendre les bips.</footer>
+</div>
+<section id="trail-view" hidden>
+<div class="intro"><h1>Préparation trail</h1><p>27 semaines · 2 sorties par semaine</p></div>
+<div class="race-grid"><article class="race"><span class="race-date">21 mars 2027</span><strong>28 km</strong><span>900 m D+</span><span class="race-status confirmed">Inscrit</span></article><article class="race"><span class="race-date">3–4 juillet 2027</span><strong>87 km</strong><span>5 400 m D+</span><label for="luchon-status" class="visually-hidden">Statut Luchon</label><select id="luchon-status"><option value="wait">Liste d’attente</option><option value="yes">Inscription confirmée</option><option value="no">Non inscrit</option></select></article></div>
+<section class="plan-card">
+<div class="section-head"><h2>Mon plan</h2><button class="small-btn" id="current-week">Cette semaine</button></div>
+<div class="week-nav"><button id="week-prev" aria-label="Semaine précédente">‹</button><select id="week-select" aria-label="Semaine du plan"></select><button id="week-next" aria-label="Semaine suivante">›</button></div>
+<p id="week-phase" class="week-phase"></p>
+<div id="week-note" class="week-note"></div>
+<div class="rugby-box"><label for="rugby-load">Rugby cette semaine</label><select id="rugby-load">
+<option value="two">Deux entraînements</option><option value="one">Un entraînement</option><option value="none">Pas de rugby</option><option value="match-mon">Match lundi</option><option value="match-thu">Match jeudi</option></select>
+<p id="rugby-advice"></p></div>
+<div id="planned-runs"></div>
+<div class="week-extra"><strong>Les autres jours</strong><p id="week-extra-text"></p></div>
+</section>
+<p class="footnote">Plan indicatif à adapter à la fatigue, au niveau de reprise et aux douleurs. Luchon reste conditionné à ta récupération, à ton inscription et à ta progression. Ne rattrape pas une sortie manquée en doublant la suivante.</p>
+</section>
+<section id="tracking-view" hidden>
+<div class="intro"><h1>Mon suivi</h1><p>Ton journal d’entraînement</p></div>
+<section class="metrics" id="metrics"></section>
+<section class="plan-card"><div class="section-head"><h2>Activité récente</h2><button class="small-btn" id="export-data">Exporter CSV</button></div><div id="activity-log"></div></section>
+<section class="plan-card" aria-label="Sauvegarde et restauration">
+<div class="section-head"><h2>Sauvegarde complète</h2></div>
+<p class="backup-copy">Exporte tes séances, tes choix de rugby et tes réglages dans un fichier JSON. Enregistre-le dans Fichiers › iCloud Drive. Tu pourras l’importer sur la nouvelle adresse de l’app.</p>
+<div class="backup-actions"><button id="backup-download" type="button" class="save-btn">Sauvegarder</button><button id="backup-restore" type="button">Restaurer</button></div>
+<input type="file" id="backup-file" accept=".json,application/json" hidden>
+<p id="backup-status" class="backup-copy" role="status" aria-live="polite"></p>
+</section>
+<p class="footnote">Tes données restent sur ton appareil : aucune synchronisation automatique avec iCloud. L’export CSV sert au suivi ; la sauvegarde JSON sert à restaurer l’application.</p>
+</section>
+<p id="offline-status" role="status" class="offline-status" hidden></p>
+</main><script src="plan.js?v=4"></script><script src="app.js?v=4"></script><script src="backup.js?v=4"></script><script src="offline.js?v=1"></script>
+</body></html>
