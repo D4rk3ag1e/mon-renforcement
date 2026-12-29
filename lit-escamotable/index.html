@@ -24,9 +24,9 @@ canvas{width:100%;height:100%;display:block;touch-action:none;cursor:grab;outlin
 footer{font-size:11px;color:#687b80;margin-top:12px}.err{position:absolute;inset:0;display:none;align-items:center;justify-content:center;text-align:center;padding:24px;background:#f4f3ee;color:#7b3b27}
 @media(max-width:750px){main{padding:12px 11px 20px}.layout{grid-template-columns:1fr;gap:9px}.scene{height:clamp(290px,44vh,480px);min-height:290px}.panel{gap:8px;padding:11px}.buttons{grid-template-columns:1fr 1fr}.dimensions{grid-template-columns:repeat(4,1fr);gap:4px}.dim{padding:6px}.dim strong{font-size:12px}.dim small{font-size:9px}.legend{font-size:10px;gap:7px}header{margin-bottom:8px}}
 </style></head>
-<body><main><header><div><div class="eyebrow">ATELIER · MOBILIER</div><h1>Lit escamotable 3D</h1><p class="subtitle">Pin sans fond · Traverses IKEA · Charnières & vérins</p></div><div class="version">V4</div></header>
+<body><main><header><div><div class="eyebrow">ATELIER · MOBILIER</div><h1>Lit escamotable 3D</h1><p class="subtitle">Pin sans fond · Cadre C24 & cornières IKEA · Charnières & vérins</p></div><div class="version">V4.1</div></header>
 <div class="layout"><section><div class="scene"><canvas id="scene" tabindex="0" aria-label="Maquette 3D : glisser pour tourner, zoom avec deux doigts ou les boutons"></canvas><div id="err" class="err"></div><div class="badges"><div class="badge" id="doorState">Persiennes masquées</div><div class="badge" id="bedState">Lit rangé</div></div><div class="tools"><button id="plus" aria-label="Zoom avant">+</button><button id="minus" aria-label="Zoom arrière">−</button><button id="home" aria-label="Réinitialiser la vue">↻</button></div><div class="scene-note">Glisser pour tourner · Pincer pour zoomer</div></div>
-<div class="legend"><span><i class="dot" style="background:#f4f2e9"></i>Pin & persiennes</span><span><i class="dot" style="background:#d6ab7a"></i>LÖNSET & traverses</span><span><i class="dot" style="background:#e4f0f1"></i>Matelas</span><span><i class="dot" style="background:#da7c3b"></i>Charnières / vérins</span><span><i class="dot" style="background:#536f79"></i>Rails acier & pieds liés</span><span><i class="dot" style="background:#e8c67f"></i>Niche, prises et éclairages</span></div></section>
+<div class="legend"><span><i class="dot" style="background:#f4f2e9"></i>Pin & persiennes</span><span><i class="dot" style="background:#d6ab7a"></i>LÖNSET & bois C24</span><span><i class="dot" style="background:#e4f0f1"></i>Matelas</span><span><i class="dot" style="background:#da7c3b"></i>Charnières / vérins</span><span><i class="dot" style="background:#536f79"></i>Cornières / SKORVA & pieds liés</span><span><i class="dot" style="background:#e8c67f"></i>Niche, prises et éclairages</span></div></section>
 <section class="panel"><h2>Manipuler le modèle</h2><div class="buttons"><button class="primary" id="doors">Ouvrir les portes</button><button id="bed">Déplier le lit</button></div>
 <div class="range-row"><label class="range-label" for="angle">Inclinaison du lit <span id="angleOut">0°</span></label><input id="angle" type="range" min="0" max="90" value="0" step="1" aria-label="Angle de dépliage du lit"><div class="states"><span>Vertical</span><span>Horizontal</span></div></div>
 <label class="toggle"><input type="checkbox" id="mattress" checked>Afficher le matelas</label>
@@ -35,10 +35,10 @@ footer{font-size:11px;color:#687b80;margin-top:12px}.err{position:absolute;inset
 <label class="toggle"><input type="checkbox" id="room" checked>Afficher la pièce et la porte</label>
 <label class="toggle"><input type="checkbox" id="lights" checked>Allumer les deux liseuses</label>
 <label class="toggle"><input type="checkbox" id="headShelf" checked>Tablette de tête amovible (lit ouvert)</label><div class="views"><button id="front">Face</button><button id="side">Profil</button><button id="iso">3/4</button></div>
-<div class="dimensions"><div class="dim"><strong>179 × 224,5 cm</strong><small>niche existante</small></div><div class="dim"><strong>177 × 222 cm</strong><small>caisson extérieur</small></div><div class="dim"><strong>32 cm</strong><small>profondeur hors tout cible</small></div><div class="dim"><strong>153,6 cm</strong><small>passage lit entre panneaux</small></div><div class="dim"><strong>18 cm</strong><small>niche droite utile</small></div><div class="dim"><strong>149 cm</strong><small>largeur cadre mobile</small></div><div class="dim"><strong>31,5 cm</strong><small>enveloppe fermée (SKORVA)</small></div><div class="dim"><strong>17 cm</strong><small>hauteur théorique de l’axe</small></div></div>
+<div class="dimensions"><div class="dim"><strong>179 × 224,5 cm</strong><small>niche existante</small></div><div class="dim"><strong>177 × 222 cm</strong><small>caisson extérieur</small></div><div class="dim"><strong>32 cm</strong><small>profondeur hors tout cible</small></div><div class="dim"><strong>153,6 cm</strong><small>passage lit entre panneaux</small></div><div class="dim"><strong>18 cm</strong><small>niche droite utile</small></div><div class="dim"><strong>150 cm</strong><small>cadre mobile nominal</small></div><div class="dim"><strong>31,5 cm</strong><small>enveloppe fermée (SKORVA)</small></div><div class="dim"><strong>17 cm</strong><small>hauteur théorique de l’axe</small></div></div>
 <p style="font-size:11px;color:var(--muted);margin:0">Pin 18 mm, sans fond · Chevet à 42 cm, niche ouverte de 42 à 81 cm côté lit. Coffre bas et tablette de tête amovible, à retirer avant rangement. Persiennes : aspect seulement, masquées par défaut, hors profondeur validée.</p>
-<div style="background:#fff5e3;border:1px solid #e8c994;border-radius:10px;padding:10px;font-size:12px"><strong>Point d’attention : profondeur et structure</strong><div style="margin-top:5px">SKORVA 7 × 6 cm récupéré · profondeur fermée nominale 315 mm, soit 5 mm de marge sur 320 mm, hors ferrures et portes.<br>Encastrement, ancrages muraux, charnières, retenues et assemblages non dimensionnés. Ne pas percer sur ces cotes d’axes.</div></div><div style="background:#edf3ef;border-radius:10px;padding:10px;font-size:12px"><strong>Vérins EVOTRADE · 2 × 1 000 N</strong><div style="margin-top:5px">Entraxe max annoncé : 415 mm<br>Hors tout : 435 mm · œillets Ø 8,2 mm</div><div style="margin-top:5px">Entraxe simulé : <strong id="strokeNow">412 mm</strong><br>Course requise : <strong id="strokeReq">125 mm</strong> environ</div><small style="display:block;color:var(--muted);margin-top:5px">Longueur comprimée et course réelle non confirmées. Implantation illustrative, pas dimensionnée à la force. Axes théoriques : charnière z=170, y=255 mm ; œil inférieur z=38, y=275 mm ; œil mobile à 280 mm le long du cadre, 10 mm dessous. Aucun gabarit de trous ni ferrure validés.</small></div>
-</section></div><footer>Prototype visuel V4, pas un plan de fabrication. Sections de bois, ancrage aux deux murs, contreventement, charnières, course/force des vérins, verrouillage des pieds et du lit, retenues anti-déboîtement et anti-chute, électricité et jeux restent à valider. Aucune charge admissible ni perçage définitif. Aucun effort repris par la soffite. Les dimensions de la pièce hors niche sont indicatives.</footer></main>
+<div style="background:#fff5e3;border:1px solid #e8c994;border-radius:10px;padding:10px;font-size:12px"><strong>V4.1 · cornières IKEA sur bois C24</strong><div style="margin-top:5px">Les anciens flancs blancs ne sont pas repris. Les cornières en L 35 × 35 mm sont fixées à l’intérieur des longerons C24 ; épaisseur simulée 3 mm (à mesurer), jeu de montage 2 mm par côté. Profils figurés entre les traverses (1 830 mm seulement pour la maquette) ; longueur réelle et fixations à relever, aucune découpe acier prescrite. Enveloppe bois nominale 1 500 mm = 1 400 + 2 × (45 + 3 + 2), jeu de 18 mm par côté dans 1 536 mm, avant ferrures et vérins. Les L doivent rester portées par le bois, pas en flexion sur 2 m.</div></div><div style="background:#edf3ef;border-radius:10px;padding:10px;font-size:12px"><strong>Vérins EVOTRADE · 2 × 1 000 N</strong><div style="margin-top:5px">Entraxe max annoncé : 415 mm<br>Hors tout : 435 mm · œillets Ø 8,2 mm</div><div style="margin-top:5px">Entraxe simulé : <strong id="strokeNow">412 mm</strong><br>Course requise : <strong id="strokeReq">125 mm</strong> environ</div><small style="display:block;color:var(--muted);margin-top:5px">Longueur comprimée et course réelle non confirmées. Implantation illustrative, pas dimensionnée à la force. Axes théoriques : charnière z=170, y=255 mm ; œil inférieur z=38, y=275 mm ; œil mobile à 280 mm le long du cadre, 10 mm dessous. Aucun gabarit de trous ni ferrure validés.</small></div>
+</section></div><section style="margin-top:14px;padding:14px;background:var(--paper);border:1px solid var(--line);border-radius:16px"><h2 style="margin:0 0 8px;font-size:16px">V4.1 · Pré-débit C24 45 × 95 mm</h2><div style="overflow:auto"><table style="width:100%;border-collapse:collapse;font-size:13px;text-align:left"><thead><tr style="border-bottom:1px solid var(--line)"><th style="padding:6px">Élément</th><th>Qté</th><th>Longueur unitaire</th></tr></thead><tbody><tr><td style="padding:6px">Longerons mobiles sous cornières</td><td>2</td><td>2 000 mm</td></tr><tr><td style="padding:6px">Traverses mobiles</td><td>2</td><td>1 500 mm</td></tr><tr><td style="padding:6px">Traverse fixe basse</td><td>1</td><td>1 536 mm</td></tr><tr style="border-top:1px solid var(--line)"><td style="padding:6px"><strong>Total net</strong></td><td></td><td><strong>8 536 mm</strong></td></tr></tbody></table></div><p style="font-size:12px;margin:8px 0 0">Ajouter les renforts localisés des appuis bas et les chutes : base d’achat indicative : 2 longueurs de 4 m (2 000 + 1 500 chacune) et 1 de 2 m (1 536), si disponibles. Total brut 10 m, chutes ≈ 1,44 m avant traits de scie ; l’allocation aux renforts reste à confirmer. Pas de doublage C24 sur toute la hauteur. Pas de cote de perçage définitive. Les petites pièces de liaison de niche sont indicatives. Vérifier la rigidité et les ancrages réels avant coupe/assemblage.</p><h3 style="font-size:13px;margin:12px 0 4px">Enveloppe et jeu (estimations avant ferrures)</h3><p style="font-size:12px;margin:0">SKORVA 70 × 60 mm : 315 mm entre mur arrière et membre structurel le plus avancé en position fermée, sans portes, soit 5 mm de marge nominale sur 320 mm. Matelas 2 000 × 1 400 × 150 mm, sommier simulé haut de 90 mm ; point haut en mouvement : ≈ 2 195 mm avec la sangle schématique, sous le dessus du caisson à 2 202 mm (≈ 7 mm de marge). Épaisseurs réelles, sangles, pieds, ferrures, portes et jeux de montage à relever ; risques de collision ou dépassement possibles. Les cornières sont représentées avec une aile horizontale sous les sommiers, à hauteur nominale de l’appui SKORVA.</p></section><footer>Prototype visuel V4.1, pas un plan de fabrication. Sections de bois, ancrage aux deux murs (les chevilles dans le seul placo ne sont pas validées), contreventement du cadre ouvert, charnières, course/force des vérins, verrouillage des pieds et du lit, retenues anti-déboîtement et anti-chute, électricité et jeux restent à valider. Aucune charge admissible ni perçage définitif. Aucun effort repris par la soffite. Les dimensions de la pièce hors niche sont indicatives.</footer></main>
 <script>
 'use strict';
 (()=>{const canvas=document.getElementById('scene'),err=document.getElementById('err'),$=id=>document.getElementById(id);
@@ -89,8 +89,8 @@ function scene(){triangles=[];lines=[];bounds=[];box(-340,340,-180,415,-3,-.5,C.
  box(66.9,68.7,0,32,1.8,40.2,C.pin);
  box(66.9,68.7,0,32,82.8,220.2,C.pin);
  for(const z of [40.2,81,124,167,208]){box(68.7,73.2,9.5,32,z,z+1.8,C.shelf);box(73.2,86.7,0,32,z,z+1.8,C.shelf);}
- // Rear niche spine and high tie: candidate layout, no full back, no soffit load.
- box(68.7,73.2,0,9.5,1.8,220.2,C.tie);
+ // Short niche connection blocks and high tie only, no full-height C24 reinforcement or back.
+ for(const z of [11.3,42,82.8,125.8,168.8,209.8,220.2])box(68.7,73.2,0,9.5,z-9.5,z,C.tie);
  box(73.2,86.7,0,4.5,210.7,220.2,C.tie);
  if($('mechanism').checked){
   // Symbolic high angle connections toward the two walls (not anchors, no drill locations).
@@ -105,6 +105,8 @@ function scene(){triangles=[];lines=[];bounds=[];box(-340,340,-180,415,-3,-.5,C.
  box(-79.9,60.1,.5,20.5,8.2,10,C.shelf);
  // Fixed head beam and compression-bearing blocks (not a validated construction detail).
  box(-86.7,66.9,21,25.5,7.5,17,C.tie);
+ // Local reinforcement concept under each end of fixed beam; no load rating or hole pattern.
+ box(-86.7,-82.2,16,25.5,1.8,7.5,C.wood);box(62.4,66.9,16,25.5,1.8,7.5,C.wood);
  for(const t of [-1,1]){
   const cx=-9.9+t*62;
   box(cx-4.5,cx+4.5,25.5,31,1.8,12.5,C.tie);
@@ -142,15 +144,15 @@ function scene(){triangles=[];lines=[];bounds=[];box(-340,340,-180,415,-3,-.5,C.
  // Bed rotates about the theoretical hinge axis, 25.5 cm from wall and 17 cm above floor.
  const angle=(1-bed)*Math.PI/2,ca=Math.cos(angle),sa=Math.sin(angle),T=p=>[p[0]-9.9,25.5+p[1]*ca-p[2]*sa,17+p[1]*sa+p[2]*ca];
  const B=(x0,x1,y0,y1,z0,z1,c,outline=true)=>box(x0,x1,y0,y1,z0,z1,c,T,outline);
- // Candidate mobile traverses 1490 x 95 x 45 mm, flat under both ends.
- B(-74.5,74.5,0,9.5,-4.5,0,C.tie);B(-74.5,74.5,192.5,202,-4.5,0,C.tie);
- // Side longerons 45 x 95 mm on edge, beside the original 700 mm bases.
- B(-74.5,-70,0,202,0,9.5,C.wood);B(70,74.5,0,202,0,9.5,C.wood);
- // Recovered IKEA side support rails: illustrative profiles, actual model to measure.
+ // Candidate mobile traverses 1500 x 95 x 45 mm, flat under both ends.
+ B(-75,75,0,9.5,-4.5,0,C.tie);B(-75,75,192.5,202,-4.5,0,C.tie);
+ // C24 side longerons 45 x 95 x 2000 mm, with 5 mm per side for L-leg and fit.
+ B(-75,-70.5,1,201,0,9.5,C.wood);B(70.5,75,1,201,0,9.5,C.wood);
+ // Recovered IKEA 35 x 35 mm L: supported continuously on C24, thickness assumed 3 mm.
+ // Horizontal upper face at bed base z=0, vertically aligned with SKORVA; measured profile length TBD.
  for(const s of [-1,1]){
-  const lo=s<0?-70:67.5,hi=s<0?-67.5:70;
-  B(lo,hi,9.5,192.5,-.4,0,C.silver);
-  B(s<0?-70:69.6,s<0?-69.6:70,9.5,192.5,-.4,2,C.steel);
+  B(s<0?-70.5:67,s<0?-67:70.5,9.5,192.5,-.3,0,C.silver);
+  B(s<0?-70.5:70.2,s<0?-70.2:70.5,9.5,192.5,0,3.2,C.steel);
  }
  // Recovered SKORVA (published section 70 x 60 mm) below the two central rims.
  B(-3.5,3.5,9.5,192.5,-6,0,C.steel);
@@ -183,7 +185,7 @@ function scene(){triangles=[];lines=[];bounds=[];box(-340,340,-180,415,-3,-.5,C.
   // Fixed and mobile gas eyes maintain V3 nominal lever geometry.
   const a=[x,27.5,3.8],b=T([s*73.65,28,-1]);
   box(Math.min(x,face),Math.max(x,face),25.5,29.5,1.8,6,C.steel);
-  B(s>0?69.8:-74.4,s>0?74.4:-69.8,25,31,-2,2,C.steel);
+  B(s>0?70.5:-75,s>0?75:-70.5,25,31,-2,2,C.steel);
   const len=Math.hypot(...sub(b,a)),axis=norm(sub(b,a)),m=add(a,mul(axis,Math.min(23,len-2)));
   rod(a,m,1.05,C.orange);rod(m,b,.52,C.silver);
   for(const p of [a,b]){ringX(p[0]-.5,p[0]+.5,p[1],p[2],.85,.41,C.steel);rod([p[0]-.65,p[1],p[2]],[p[0]+.65,p[1],p[2]],.39,C.silver);}
