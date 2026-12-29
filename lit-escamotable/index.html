@@ -24,19 +24,21 @@ canvas{width:100%;height:100%;display:block;touch-action:none;cursor:grab;outlin
 footer{font-size:11px;color:#687b80;margin-top:12px}.err{position:absolute;inset:0;display:none;align-items:center;justify-content:center;text-align:center;padding:24px;background:#f4f3ee;color:#7b3b27}
 @media(max-width:750px){main{padding:12px 11px 20px}.layout{grid-template-columns:1fr;gap:9px}.scene{height:clamp(290px,44vh,480px);min-height:290px}.panel{gap:8px;padding:11px}.buttons{grid-template-columns:1fr 1fr}.dimensions{grid-template-columns:repeat(4,1fr);gap:4px}.dim{padding:6px}.dim strong{font-size:12px}.dim small{font-size:9px}.legend{font-size:10px;gap:7px}header{margin-bottom:8px}}
 </style></head>
-<body><main><header><div><div class="eyebrow">ATELIER · MOBILIER</div><h1>Lit escamotable 3D</h1><p class="subtitle">Niche à droite · Pivots encastrés · Vérins 415 mm</p></div><div class="version">V3</div></header>
-<div class="layout"><section><div class="scene"><canvas id="scene" tabindex="0" aria-label="Maquette 3D : glisser pour tourner, zoom avec deux doigts ou les boutons"></canvas><div id="err" class="err"></div><div class="badges"><div class="badge" id="doorState">Portes fermées</div><div class="badge" id="bedState">Lit rangé</div></div><div class="tools"><button id="plus" aria-label="Zoom avant">+</button><button id="minus" aria-label="Zoom arrière">−</button><button id="home" aria-label="Réinitialiser la vue">↻</button></div><div class="scene-note">Glisser pour tourner · Pincer pour zoomer</div></div>
-<div class="legend"><span><i class="dot" style="background:#f4f2e9"></i>Caisson & portes</span><span><i class="dot" style="background:#d6ab7a"></i>Sommiers & traverses</span><span><i class="dot" style="background:#e4f0f1"></i>Matelas</span><span><i class="dot" style="background:#da7c3b"></i>Pivot / vérin</span><span><i class="dot" style="background:#536f79"></i>Pieds</span><span><i class="dot" style="background:#e8c67f"></i>Niche, prises et éclairages</span></div></section>
+<body><main><header><div><div class="eyebrow">ATELIER · MOBILIER</div><h1>Lit escamotable 3D</h1><p class="subtitle">Pin sans fond · Traverses IKEA · Charnières & vérins</p></div><div class="version">V4</div></header>
+<div class="layout"><section><div class="scene"><canvas id="scene" tabindex="0" aria-label="Maquette 3D : glisser pour tourner, zoom avec deux doigts ou les boutons"></canvas><div id="err" class="err"></div><div class="badges"><div class="badge" id="doorState">Persiennes masquées</div><div class="badge" id="bedState">Lit rangé</div></div><div class="tools"><button id="plus" aria-label="Zoom avant">+</button><button id="minus" aria-label="Zoom arrière">−</button><button id="home" aria-label="Réinitialiser la vue">↻</button></div><div class="scene-note">Glisser pour tourner · Pincer pour zoomer</div></div>
+<div class="legend"><span><i class="dot" style="background:#f4f2e9"></i>Pin & persiennes</span><span><i class="dot" style="background:#d6ab7a"></i>LÖNSET & traverses</span><span><i class="dot" style="background:#e4f0f1"></i>Matelas</span><span><i class="dot" style="background:#da7c3b"></i>Charnières / vérins</span><span><i class="dot" style="background:#536f79"></i>Rails acier & pieds liés</span><span><i class="dot" style="background:#e8c67f"></i>Niche, prises et éclairages</span></div></section>
 <section class="panel"><h2>Manipuler le modèle</h2><div class="buttons"><button class="primary" id="doors">Ouvrir les portes</button><button id="bed">Déplier le lit</button></div>
 <div class="range-row"><label class="range-label" for="angle">Inclinaison du lit <span id="angleOut">0°</span></label><input id="angle" type="range" min="0" max="90" value="0" step="1" aria-label="Angle de dépliage du lit"><div class="states"><span>Vertical</span><span>Horizontal</span></div></div>
 <label class="toggle"><input type="checkbox" id="mattress" checked>Afficher le matelas</label>
-<label class="toggle"><input type="checkbox" id="mechanism" checked>Afficher pivots encastrés et vérins</label>
-<label class="toggle"><input type="checkbox" id="hideDoors">Masquer les portes (inspection)</label>
+<label class="toggle"><input type="checkbox" id="mechanism" checked>Afficher charnières et vérins</label>
+<label class="toggle"><input type="checkbox" id="hideDoors" checked>Masquer les persiennes (étude ultérieure)</label>
 <label class="toggle"><input type="checkbox" id="room" checked>Afficher la pièce et la porte</label>
 <label class="toggle"><input type="checkbox" id="lights" checked>Allumer les deux liseuses</label>
-<div class="views"><button id="front">Face</button><button id="side">Profil</button><button id="iso">3/4</button></div>
-<div class="dimensions"><div class="dim"><strong>179 cm</strong><small>niche largeur</small></div><div class="dim"><strong>224,5 cm</strong><small>niche hauteur</small></div><div class="dim"><strong>32 cm</strong><small>profondeur cible</small></div><div class="dim"><strong>24 cm</strong><small>matelas + sommiers</small></div><div class="dim"><strong>177 cm</strong><small>caisson proposé</small></div><div class="dim"><strong>18 cm</strong><small>niche droite utile (indicatif)</small></div></div><p style="font-size:11px;color:var(--muted);margin:0">Chevet droit à 42 cm. Quatre vantaux regroupés à gauche pour libérer le chevet. Deux prises et deux lumières fixes. Dégagement de la porte de la pièce à vérifier.</p><div style="background:#edf3ef;border-radius:10px;padding:10px;font-size:12px"><strong>Vérins EVOTRADE · 2 × 1 000 N</strong><div style="margin-top:5px">Entraxe max annoncé : 415 mm<br>Hors tout : 435 mm · œillets Ø 8,2 mm</div><div style="margin-top:5px">Entraxe simulé : <strong id="strokeNow">412 mm</strong><br>Course requise : <strong id="strokeReq">125 mm</strong> environ</div><small style="display:block;color:var(--muted);margin-top:5px">Longueur comprimée et course réelle non confirmées. Implantation illustrative, pas dimensionnée à la force. Coussinet bronze Ø20/24 × 20 mm représenté à titre d’exemple.</small></div>
-</section></div><footer>Prototype visuel, pas un plan de fabrication. Les deux traverses, les logements et axes des pivots, la course/force des vérins, la stabilité, l’anti-chute et l’électricité restent à valider. La référence du vérin n’est pas encore validée pour ce lit. Les dimensions de la pièce hors niche sont indicatives.</footer></main>
+<label class="toggle"><input type="checkbox" id="headShelf" checked>Tablette de tête amovible (lit ouvert)</label><div class="views"><button id="front">Face</button><button id="side">Profil</button><button id="iso">3/4</button></div>
+<div class="dimensions"><div class="dim"><strong>179 × 224,5 cm</strong><small>niche existante</small></div><div class="dim"><strong>177 × 222 cm</strong><small>caisson extérieur</small></div><div class="dim"><strong>32 cm</strong><small>profondeur hors tout cible</small></div><div class="dim"><strong>153,6 cm</strong><small>passage lit entre panneaux</small></div><div class="dim"><strong>18 cm</strong><small>niche droite utile</small></div><div class="dim"><strong>149 cm</strong><small>largeur cadre mobile</small></div><div class="dim"><strong>31,5 cm</strong><small>enveloppe fermée (SKORVA)</small></div><div class="dim"><strong>17 cm</strong><small>hauteur théorique de l’axe</small></div></div>
+<p style="font-size:11px;color:var(--muted);margin:0">Pin 18 mm, sans fond · Chevet à 42 cm, niche ouverte de 42 à 81 cm côté lit. Coffre bas et tablette de tête amovible, à retirer avant rangement. Persiennes : aspect seulement, masquées par défaut, hors profondeur validée.</p>
+<div style="background:#fff5e3;border:1px solid #e8c994;border-radius:10px;padding:10px;font-size:12px"><strong>Point d’attention : profondeur et structure</strong><div style="margin-top:5px">SKORVA 7 × 6 cm récupéré · profondeur fermée nominale 315 mm, soit 5 mm de marge sur 320 mm, hors ferrures et portes.<br>Encastrement, ancrages muraux, charnières, retenues et assemblages non dimensionnés. Ne pas percer sur ces cotes d’axes.</div></div><div style="background:#edf3ef;border-radius:10px;padding:10px;font-size:12px"><strong>Vérins EVOTRADE · 2 × 1 000 N</strong><div style="margin-top:5px">Entraxe max annoncé : 415 mm<br>Hors tout : 435 mm · œillets Ø 8,2 mm</div><div style="margin-top:5px">Entraxe simulé : <strong id="strokeNow">412 mm</strong><br>Course requise : <strong id="strokeReq">125 mm</strong> environ</div><small style="display:block;color:var(--muted);margin-top:5px">Longueur comprimée et course réelle non confirmées. Implantation illustrative, pas dimensionnée à la force. Axes théoriques : charnière z=170, y=255 mm ; œil inférieur z=38, y=275 mm ; œil mobile à 280 mm le long du cadre, 10 mm dessous. Aucun gabarit de trous ni ferrure validés.</small></div>
+</section></div><footer>Prototype visuel V4, pas un plan de fabrication. Sections de bois, ancrage aux deux murs, contreventement, charnières, course/force des vérins, verrouillage des pieds et du lit, retenues anti-déboîtement et anti-chute, électricité et jeux restent à valider. Aucune charge admissible ni perçage définitif. Aucun effort repris par la soffite. Les dimensions de la pièce hors niche sont indicatives.</footer></main>
 <script>
 'use strict';
 (()=>{const canvas=document.getElementById('scene'),err=document.getElementById('err'),$=id=>document.getElementById(id);
@@ -46,7 +48,7 @@ const vsrc='attribute vec3 aPosition;attribute vec3 aColor;uniform vec3 uRight,u
 const fsrc='precision mediump float;varying vec3 vColor;void main(){gl_FragColor=vec4(vColor,1.0);}';
 let program,buffer,pos,col,loc={};if(gl){try{program=gl.createProgram();gl.attachShader(program,shader(gl.VERTEX_SHADER,vsrc));gl.attachShader(program,shader(gl.FRAGMENT_SHADER,fsrc));gl.linkProgram(program);if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program))}catch(e){err.style.display='flex';err.textContent='Erreur de rendu 3D : '+e.message;return}gl.useProgram(program);
 pos=gl.getAttribLocation(program,'aPosition');col=gl.getAttribLocation(program,'aColor');buffer=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buffer);gl.enableVertexAttribArray(pos);gl.enableVertexAttribArray(col);gl.vertexAttribPointer(pos,3,gl.FLOAT,false,24,0);gl.vertexAttribPointer(col,3,gl.FLOAT,false,24,12);for(const n of ['uRight','uUp','uView','uCenter','uHalf'])loc[n]=gl.getUniformLocation(program,n);gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);}
-const C={white:[.92,.92,.88],door:[.98,.965,.925],wood:[.82,.65,.45],slat:[.91,.76,.56],frame:[.65,.49,.33],mat:[.87,.94,.95],band:[.66,.77,.78],steel:[.28,.41,.46],orange:[.87,.45,.19],wall:[.87,.89,.86],floor:[.89,.87,.81],grid:[.80,.79,.73],edge:[.38,.42,.41],bronze:[.76,.53,.26],silver:[.78,.82,.83],shelf:[.92,.75,.49],roomWall:[.95,.94,.90],warm:[1,.86,.46],socket:[.97,.97,.94],hole:[.24,.27,.25]};
+const C={pin:[.91,.76,.53],tie:[.69,.55,.38],white:[.92,.92,.88],door:[.98,.965,.925],wood:[.82,.65,.45],slat:[.91,.76,.56],frame:[.65,.49,.33],mat:[.87,.94,.95],band:[.66,.77,.78],steel:[.28,.41,.46],orange:[.87,.45,.19],wall:[.87,.89,.86],floor:[.89,.87,.81],grid:[.80,.79,.73],edge:[.38,.42,.41],bronze:[.76,.53,.26],silver:[.78,.82,.83],shelf:[.92,.75,.49],roomWall:[.95,.94,.90],warm:[1,.86,.46],socket:[.97,.97,.94],hole:[.24,.27,.25]};
 const add=(a,b)=>a.map((v,i)=>v+b[i]),sub=(a,b)=>a.map((v,i)=>v-b[i]),mul=(a,k)=>a.map(v=>v*k),dot=(a,b)=>a.reduce((s,v,i)=>s+v*b[i],0),cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],norm=a=>mul(a,1/(Math.hypot(...a)||1)),clamp=(a,l,h)=>Math.max(l,Math.min(h,a)),mix=(a,b,t)=>add(mul(a,1-t),mul(b,t)),ident=p=>p;let triangles=[],lines=[],bounds=[];
 const faces=[[0,3,2,1],[4,5,6,7],[0,1,5,4],[1,2,6,5],[2,3,7,6],[3,0,4,7]],edges=[[0,1],[1,2],[2,3],[3,0],[4,5],[5,6],[6,7],[7,4],[0,4],[1,5],[2,6],[3,7]];
 const light=norm([-.4,.55,1]);function vertex(arr,p,c){arr.push(...p,...c)}function tri(a,b,c,color){const n=norm(cross(sub(b,a),sub(c,a))),s=.72+.28*Math.max(0,dot(n,light)),rgb=mul(color,s);for(const p of [a,b,c])vertex(triangles,p,rgb)}
@@ -54,7 +56,7 @@ function line(a,b,c=C.edge){vertex(lines,a,c);vertex(lines,b,c)}
 function box(x0,x1,y0,y1,z0,z1,color,T=ident,outline=true,fit=true){const v=[[x0,y0,z0],[x1,y0,z0],[x1,y1,z0],[x0,y1,z0],[x0,y0,z1],[x1,y0,z1],[x1,y1,z1],[x0,y1,z1]].map(T);for(const f of faces){tri(v[f[0]],v[f[1]],v[f[2]],color);tri(v[f[0]],v[f[2]],v[f[3]],color)}if(outline)for(const e of edges)line(v[e[0]],v[e[1]],mul(color,.61));if(fit)bounds.push(...v)}
 function rod(a,b,r,color){const axis=norm(sub(b,a)),ref=Math.abs(axis[2])>.85?[0,1,0]:[0,0,1],u=norm(cross(axis,ref)),v=cross(axis,u),n=12;let aa=[],bb=[];for(let i=0;i<n;i++){const t=i*2*Math.PI/n,off=add(mul(u,r*Math.cos(t)),mul(v,r*Math.sin(t)));aa.push(add(a,off));bb.push(add(b,off))}for(let i=0;i<n;i++){let j=(i+1)%n;tri(aa[i],aa[j],bb[j],color);tri(aa[i],bb[j],bb[i],color);tri(a,aa[j],aa[i],color);tri(b,bb[i],bb[j],color)}bounds.push(...aa,...bb)}
 function ringX(x0,x1,y,z,ro,ri,c){const n=20;for(let i=0;i<n;i++){let t=i*2*Math.PI/n,u=(i+1)*2*Math.PI/n;const p=(x,r,v)=>[x,y+r*Math.cos(v),z+r*Math.sin(v)];for(const x of [x0,x1]){const a=p(x,ro,t),b=p(x,ro,u),d=p(x,ri,t),e=p(x,ri,u);tri(a,b,e,c);tri(a,e,d,c)}for(const r of [ro,ri]){const a=p(x0,r,t),b=p(x0,r,u),d=p(x1,r,t),e=p(x1,r,u);tri(a,b,e,c);tri(a,e,d,c)}}}
-const gasLen=b=>{const a=(1-b)*Math.PI/2,yy=28.5+28*Math.cos(a)+Math.sin(a),zz=17+28*Math.sin(a)-Math.cos(a);return Math.hypot(yy-30.5,zz-3.8)*10};
+const gasLen=b=>{const a=(1-b)*Math.PI/2,yy=25.5+28*Math.cos(a)+Math.sin(a),zz=17+28*Math.sin(a)-Math.cos(a);return Math.hypot(yy-27.5,zz-3.8)*10};
 const gasLengths=Array.from({length:181},(_,i)=>gasLen(i/180)),gasRange=Math.max(...gasLengths)-Math.min(...gasLengths);
 let door=0,bed=0,doorTarget=0,bedTarget=0,yaw=-.62,elev=.37,zoom=1,dirty=true,last=0;let pointers=new Map(),dragging=false;
 function scene(){triangles=[];lines=[];bounds=[];box(-340,340,-180,415,-3,-.5,C.floor,ident,false,false);for(let x=-300;x<=300;x+=25)line([x,-150,-.4],[x,400,-.4],C.grid);for(let y=-150;y<=400;y+=25)line([-320,y,-.4],[320,y,-.4],C.grid);
@@ -78,16 +80,41 @@ function scene(){triangles=[];lines=[];bounds=[];box(-340,340,-180,415,-3,-.5,C.
   box(-190,93,-4,32,224.5,241,C.wall);
   if(Math.sin(yaw)<.02)box(89.5,93,0,247,224.5,241,C.wall,ident,true,false);
  } else {box(-89.5,89.5,-3,-1,0,224.5,C.wall);box(-89.5,89.5,-3,32,224.5,232,C.wall);}
- // Cabinet: asymmetric opening 151 cm centered at x=-10; right niche 18 cm.
- box(-88.5,-85.5,0,32,0,222,C.white);box(86.5,88.5,0,32,0,222,C.white);
- box(-85.5,86.5,0,32,220,222,C.white);box(-85.5,86.5,0,32,0,2,C.white);
- box(-85.5,86.5,0,1.5,2,220,C.wall);
- // Right partition, open to the bed at bedside height, with a fixed lower support.
- box(65.5,68.5,2,32,2,36,C.wood);
- box(65.5,67.5,30,32,36,220,C.white);
- box(65.5,68.5,2,30,83,220,C.white);
- box(68.5,86.5,2,30,40,42,C.shelf);
- for(const z of [81,124,167,208])box(68.5,86.5,2,30,z,z+2,C.shelf);
+ // Cabinet: 18 mm pin. Clear opening 153.6 cm and one 18 cm right niche; no back panel.
+ box(-88.5,-86.7,0,32,0,222,C.pin);
+ box(86.7,88.5,0,32,0,222,C.pin);
+ box(-86.7,86.7,0,32,220.2,222,C.pin);
+ box(-86.7,86.7,0,32,0,1.8,C.pin);
+ // Partition: 39 cm bedside side access between the shelf and the upper divider.
+ box(66.9,68.7,0,32,1.8,40.2,C.pin);
+ box(66.9,68.7,0,32,82.8,220.2,C.pin);
+ for(const z of [40.2,81,124,167,208]){box(68.7,73.2,9.5,32,z,z+1.8,C.shelf);box(73.2,86.7,0,32,z,z+1.8,C.shelf);}
+ // Rear niche spine and high tie: candidate layout, no full back, no soffit load.
+ box(68.7,73.2,0,9.5,1.8,220.2,C.tie);
+ box(73.2,86.7,0,4.5,210.7,220.2,C.tie);
+ if($('mechanism').checked){
+  // Symbolic high angle connections toward the two walls (not anchors, no drill locations).
+  box(74.5,82.5,0,0.35,211,219.8,C.steel);
+  box(74.5,82.5,.35,4,218.9,219.8,C.steel);
+  box(86.2,86.7,7,15,211,220,C.steel);
+  box(82.5,86.2,7,15,219.2,220,C.steel);
+  box(-86.7,-86.2,0,6,211,220,C.steel);
+ }
+ // Low fixed chest behind head, below nominal sweep; volume/fittings unverified.
+ box(-79.9,60.1,.5,20.5,1.8,10,C.pin);
+ box(-79.9,60.1,.5,20.5,8.2,10,C.shelf);
+ // Fixed head beam and compression-bearing blocks (not a validated construction detail).
+ box(-86.7,66.9,21,25.5,7.5,17,C.tie);
+ for(const t of [-1,1]){
+  const cx=-9.9+t*62;
+  box(cx-4.5,cx+4.5,25.5,31,1.8,12.5,C.tie);
+  box(cx-4.5,cx+4.5,25.5,31,11.9,12.5,C.shelf);
+ }
+ // Independent removable head shelf: displayed on fully open bed only; remove outside sweep before lifting.
+ if($('headShelf').checked&&bed>=.999&&bedTarget>=.999){
+  box(-79.9,60.1,0,26,39.2,41,C.shelf);
+  for(const x of [-78,58])box(x-1,x+1,1,24,36,39.2,C.tie);
+ }
  // Power: two outlets kept on fixed rear wall, one in the niche and one at left of head.
  for(const x of [-77,77.5]){
   box(x-4,x+4,1.5,3.7,53,61,C.socket);
@@ -100,41 +127,63 @@ function scene(){triangles=[];lines=[];bounds=[];box(-340,340,-180,415,-3,-.5,C.
  box(-81.5,-72.5,1.5,3.5,78,82,C.steel);
  box(-81,-73,3.5,3.8,78.5,81.5,$('lights').checked?C.warm:C.socket);
  if($('lights').checked){box(68.5,86.5,3,29,42,42.15,[.99,.85,.58]);box(68.5,86.5,1.5,1.65,63,79,[.98,.90,.70]);box(-84,-70,1.5,1.65,65,78,[.98,.90,.70]);}
- // Four accordion leaves folding to the LEFT to keep the one right bedside niche clear.
- if(!$('hideDoors').checked){const a=door*1.5707,L=37.75;let origin=[-85.5,31,0];
+ // Optional illustrative louvered folding doors, no validated hardware or stack depth.
+ if(!$('hideDoors').checked){const a=door*1.5707,L=153.6/4;let origin=[-86.7,32.2,0];
   for(let i=0;i<4;i++){const dir=[Math.cos(a),Math.sin(a)*(i%2===0?1:-1),0],normal=[-dir[1],dir[0],0],t=p=>add(origin,add(mul(dir,p[0]),add(mul(normal,p[1]),[0,0,p[2]])));
-   box(.35,L-.3,-.9,.9,3,219,C.door,t);
+   box(.35,3.8,-.9,.9,3,219,C.pin,t);box(L-3.8,L-.35,-.9,.9,3,219,C.pin,t);
+   for(const z of [3,109,214])box(3.8,L-3.8,-.9,.9,z,z+5,C.pin,t);
+   // Subtle 27-degree slats: conceptual persienne look, no solid back.
+   for(let z=8;z<214;z+=4.2){if(z>=105&&z<114)continue;const louver=p=>t([p[0],p[1]+.50*p[2],z+p[2]]);box(3.8,L-3.8,-.7,.7,0,3.1,C.pin,louver,false);}
    if(i===3)box(L-5,L-3,1,2.2,101,117,C.steel,t);
    if(i<3)for(const z of [28,194])box(L-.9,L-.15,-1.2,1.2,z,z+3,C.steel,t);
    origin=add(add(origin,mul(dir,L)),[-1.95*Math.sin(a),0,0]);
   }
  }
- // Bed rotates from vertical to horizontal around a transverse, schematic axis.
- const angle=(1-bed)*Math.PI/2,ca=Math.cos(angle),sa=Math.sin(angle),T=p=>[p[0]-10,28.5+p[1]*ca-p[2]*sa,17+p[1]*sa+p[2]*ca];
+ // Bed rotates about the theoretical hinge axis, 25.5 cm from wall and 17 cm above floor.
+ const angle=(1-bed)*Math.PI/2,ca=Math.cos(angle),sa=Math.sin(angle),T=p=>[p[0]-9.9,25.5+p[1]*ca-p[2]*sa,17+p[1]*sa+p[2]*ca];
  const B=(x0,x1,y0,y1,z0,z1,c,outline=true)=>box(x0,x1,y0,y1,z0,z1,c,T,outline);
- // Two transverse boards link the rigid slatted bases, one at each end.
- B(-72,72,0,7,-2,9,C.frame);B(-72,72,193,202,-2,9,C.frame);
- for(const [l,r] of [[-70,0],[0,70]]){B(l,l+2.4,3,199,0,9,C.wood);B(r-2.4,r,3,199,0,9,C.wood);for(let y=7;y<196;y+=9.5)B(l+2.4,r-2.4,y,y+3.5,6,9,C.slat)}
+ // Candidate mobile traverses 1490 x 95 x 45 mm, flat under both ends.
+ B(-74.5,74.5,0,9.5,-4.5,0,C.tie);B(-74.5,74.5,192.5,202,-4.5,0,C.tie);
+ // Side longerons 45 x 95 mm on edge, beside the original 700 mm bases.
+ B(-74.5,-70,0,202,0,9.5,C.wood);B(70,74.5,0,202,0,9.5,C.wood);
+ // Recovered IKEA side support rails: illustrative profiles, actual model to measure.
+ for(const s of [-1,1]){
+  const lo=s<0?-70:67.5,hi=s<0?-67.5:70;
+  B(lo,hi,9.5,192.5,-.4,0,C.silver);
+  B(s<0?-70:69.6,s<0?-69.6:70,9.5,192.5,-.4,2,C.steel);
+ }
+ // Recovered SKORVA (published section 70 x 60 mm) below the two central rims.
+ B(-3.5,3.5,9.5,192.5,-6,0,C.steel);
+ B(-3.7,3.7,9.5,192.5,-.45,0,C.silver);
+ B(-2.8,2.8,95,160,-6,-5.7,C.silver);
+ // Symbolic reused end brackets, positive retainers still to design and verify.
+ for(const y of [8.8,192.5])B(-4,4,y-.6,y+.6,-4.5,0,C.silver);
+ for(const [l,r] of [[-70,0],[0,70]]){
+  B(l,l+2.4,1,201,0,9,C.wood);B(r-2.4,r,1,201,0,9,C.wood);
+  B(l+2.4,r-2.4,1,3.4,0,9,C.wood);B(l+2.4,r-2.4,198.6,201,0,9,C.wood);
+  for(let y=7;y<196;y+=9.5)B(l+2.4,r-2.4,y,y+3.5,6,9,C.slat)
+ }
  if($('mattress').checked){B(-70,70,1,201,9,24,C.mat);B(-70.15,70.15,1,201,11,11.9,C.band,false);if(bed<.9){for(let y of [46,156])B(-70.3,70.3,y,y+3,24,24.45,C.band,false)}}
- const legT=clamp((bed-.58)/.42,0,1)*Math.PI/2;
- for(const x of [-62,62]){const p=[x,197,-1],end=[x,197-16*Math.cos(legT),-1-16*Math.sin(legT)];rod(T(p),T(end),2.45,C.steel);if(bed>.97){const e=T(end);box(e[0]-4,e[0]+4,e[1]-3.5,e[1]+3.5,0,.8,C.steel)}}
+ // Linked U-foot: hinge embedded schematically, folds within the under-bed envelope.
+ // Positive locks/actual section and motion clearances must be engineered.
+ const legT=clamp((bed-.58)/.42,0,1)*Math.PI/2,footEnds=[],linkPts=[];
+ for(const x of [-62,62]){
+  const p=[x,197,-2.25],end=[x,197-14.75*Math.cos(legT),-2.25-14.75*Math.sin(legT)];
+  rod(T(p),T(end),1.2,C.steel);footEnds.push(end);
+  linkPts.push([x,197-12.25*Math.cos(legT),-2.25-12.25*Math.sin(legT)]);
+  if(bed>.999){const e=T(end);box(e[0]-3.2,e[0]+3.2,e[1]-3,e[1]+3,0,.6,C.steel);}
+ }
+ rod(T(linkPts[0]),T(linkPts[1]),1.2,C.steel);
  if($('mechanism').checked){for(const s of [-1,1]){
-  const face=-10+s*75.5,x=-10+s*73.65;
-  // Side housing flush in the inner face of fixed support. A small illustrative steel insert
-  // surrounds the 20/24 mm, 20 mm long bronze bushing; real structural housing to be specified.
-  const lo=Math.min(face,face+s*2),hi=Math.max(face,face+s*2);
-  box(lo,hi,24,32,12.5,21.5,C.steel);
-  ringX(Math.min(face-s*.10,face+s*2),Math.max(face-s*.10,face+s*2),28.5,17,1.2,1,C.bronze);
-  ringX(Math.min(face-s*.26,face+s*.03),Math.max(face-s*.26,face+s*.03),28.5,17,1.65,1,C.bronze);
-  // Transverse axis rigidly on the mobile bottom board entering the fixed bushing.
-  const e0=-10+s*70.5,e1=face+s*1.85;
-  rod([e0,28.5,17],[e1,28.5,17],.97,C.silver);
-  rod([face+s*1.7,28.5,17],[face+s*2.15,28.5,17],1.45,C.steel);
-  const a=[x,30.5,3.8],b=T([s*73.65,28,-1]);
-  // Fixed end mount attached to cabinet, and small side plate at the rigid base.
-  box(Math.min(x,face),Math.max(x,face),28.5,32,2,6,C.steel);
-  B(s>0?69:-74.4,s>0?74.4:-69,25,31,-2,2,C.steel);
-  // Nominal 41.5 cm between eye axes, visual tube length not manufacturer-verified.
+  const face=-9.9+s*76.8,x=-9.9+s*73.65,hx=-9.9+s*62;
+  // Representative 60 mm steel surface hinge, two leaves and horizontal pin. No drilled holes modeled.
+  box(hx-3,hx+3,25.15,25.5,14,17,C.steel);
+  B(s*62-3,s*62+3,0,3,-.25,0,C.silver);
+  rod([hx-3,25.5,17],[hx+3,25.5,17],.42,C.silver);
+  // Fixed and mobile gas eyes maintain V3 nominal lever geometry.
+  const a=[x,27.5,3.8],b=T([s*73.65,28,-1]);
+  box(Math.min(x,face),Math.max(x,face),25.5,29.5,1.8,6,C.steel);
+  B(s>0?69.8:-74.4,s>0?74.4:-69.8,25,31,-2,2,C.steel);
   const len=Math.hypot(...sub(b,a)),axis=norm(sub(b,a)),m=add(a,mul(axis,Math.min(23,len-2)));
   rod(a,m,1.05,C.orange);rod(m,b,.52,C.silver);
   for(const p of [a,b]){ringX(p[0]-.5,p[0]+.5,p[1],p[2],.85,.41,C.steel);rod([p[0]-.65,p[1],p[2]],[p[0]+.65,p[1],p[2]],.39,C.silver);}
@@ -162,12 +211,12 @@ function softwareDraw(w,h,right,up,view,centerR,centerU,halfW,halfH){
 }
 
 const approach=(x,t,dt,s)=>Math.abs(t-x)<.003?t:x+Math.sign(t-x)*Math.min(Math.abs(t-x),dt*s);
-function updateUI(){const d=door<.01?'Portes fermées':door>.99?'Portes ouvertes':'Portes en mouvement';const b=bed<.01?'Lit rangé':bed>.99?'Lit déplié':'Lit à '+Math.round(bed*90)+'°';$('doorState').textContent=d;$('bedState').textContent=b;$('doors').textContent=doorTarget>.5?'Fermer les portes':'Ouvrir les portes';$('bed').textContent=bedTarget>.5?'Ranger le lit':'Déplier le lit';$('angleOut').textContent=Math.round(bed*90)+'°';$('strokeNow').textContent=Math.round(gasLen(bed))+' mm';$('strokeReq').textContent=Math.round(gasRange)+' mm';if(!dragging)$('angle').value=Math.round(bed*90)}
+function updateUI(){const d=$('hideDoors').checked?'Persiennes masquées':door<.01?'Persiennes fermées':door>.99?'Persiennes ouvertes':'Persiennes en mouvement';const b=bed<.01?'Lit rangé':bed>.99?'Lit déplié':'Lit à '+Math.round(bed*90)+'°';$('doorState').textContent=d;$('bedState').textContent=b;$('doors').textContent=$('hideDoors').checked?'Voir les persiennes':doorTarget>.5?'Fermer les portes':'Ouvrir les portes';$('bed').textContent=bedTarget>.5?'Ranger le lit':'Déplier le lit';$('angleOut').textContent=Math.round(bed*90)+'°';$('strokeNow').textContent=Math.round(gasLen(bed))+' mm';$('strokeReq').textContent=Math.round(gasRange)+' mm';if(!dragging)$('angle').value=Math.round(bed*90)}
 function tick(t){let dt=Math.min(.06,(t-last)/1000||.016);last=t;let d0=door,b0=bed;if(bedTarget>0)doorTarget=1;if(doorTarget===1){door=approach(door,1,dt,1.8);if(door>.995)bed=approach(bed,bedTarget,dt,.75)}else{bed=approach(bed,0,dt,.9);if(bed<.005)door=approach(door,0,dt,1.8)}if(dirty||d0!==door||b0!==bed){draw();updateUI();dirty=false}requestAnimationFrame(tick)}
-$('doors').onclick=()=>{if(doorTarget>.5){doorTarget=0;bedTarget=0}else doorTarget=1;dirty=true};
+$('doors').onclick=()=>{if($('hideDoors').checked){$('hideDoors').checked=false;dirty=true;return;}if(doorTarget>.5){doorTarget=0;bedTarget=0}else doorTarget=1;dirty=true};
 $('bed').onclick=()=>{if(bedTarget>.5||bed>.5)bedTarget=0;else{doorTarget=1;bedTarget=1}dirty=true};
 $('angle').oninput=e=>{dragging=true;bedTarget=Number(e.target.value)/90;if(bedTarget>0)doorTarget=1;dirty=true};$('angle').onchange=()=>{dragging=false;dirty=true};
-for(const id of ['mattress','mechanism','hideDoors','room','lights'])$(id).onchange=()=>{dirty=true};
+for(const id of ['mattress','mechanism','hideDoors','room','lights','headShelf'])$(id).onchange=()=>{dirty=true};
 function setView(y,e){yaw=y;elev=e;zoom=1;dirty=true}$('front').onclick=()=>setView(0,.1);$('side').onclick=()=>setView(Math.PI/2,.11);$('iso').onclick=()=>setView(-.62,.37);$('home').onclick=()=>setView(-.62,.37);$('plus').onclick=()=>{zoom=clamp(zoom*1.2,.55,2.7);dirty=true};$('minus').onclick=()=>{zoom=clamp(zoom/1.2,.55,2.7);dirty=true};
 const distance=()=>{let p=[...pointers.values()];return p.length>1?Math.hypot(p[0][0]-p[1][0],p[0][1]-p[1][1]):0};
 canvas.addEventListener('pointerdown',e=>{canvas.setPointerCapture(e.pointerId);pointers.set(e.pointerId,[e.clientX,e.clientY])});
