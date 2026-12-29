@@ -24,6 +24,9 @@ self.addEventListener('message',event=>{
 self.addEventListener('fetch',event=>{
  const req=event.request,u=new URL(req.url);
  if(req.method!=='GET'||u.origin!==self.location.origin||!u.href.startsWith(self.registration.scope))return;
+ // The standalone 3D prototype must not receive the workout app shell.
+ const prototypePath=new URL('./lit-escamotable',self.registration.scope).pathname;
+ if(u.pathname===prototypePath||u.pathname.startsWith(prototypePath+'/'))return;
  if(req.mode==='navigate'){
   event.respondWith((async()=>{
    const cache=await caches.open(CACHE);
