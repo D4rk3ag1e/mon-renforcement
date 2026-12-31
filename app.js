@@ -29,8 +29,61 @@ function build(){
   st.forEach((name,i)=>seq.push({type:3,group:2,n:i+1,count:st.length,t:30,name}));
 }
 const fmt=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
-function audio(){try{ctx??=new(window.AudioContext||window.webkitAudioContext)();ctx.resume().catch(()=>{})}catch{}}
-function beep(freq=880,duration=.18){if(!sound||!ctx)return;try{const osc=ctx.createOscillator(),gain=ctx.createGain(),t=ctx.currentTime;osc.frequency.value=freq;gain.gain.setValueAtTime(.14,t);gain.gain.exponentialRampToValueAtTime(.001,t+duration);osc.connect(gain);gain.connect(ctx.destination);osc.start(t);osc.stop(t+duration)}catch{}}
+// iOS Home Screen apps can lose Web Audio after an interruption, even when
+// AudioContext reports "running". Use one reusable media element for iOS beeps.
+const appleMobile=/iPad|iPhone|iPod/.test(navigator.userAgent||'')||
+  (navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+let media=null,lastSignal=0;
+const tones=new Map();
+function toneURL(freq,duration){
+  const key=freq+':'+duration;
+  if(tones.has(key))return tones.get(key);
+  const rate=24000,n=Math.round(rate*duration),bytes=new Uint8Array(44+n*2),view=new DataView(bytes.buffer);
+  const str=(at,s)=>{for(let i=0;i<s.length;i++)bytes[at+i]=s.charCodeAt(i)};
+  str(0,'RIFF');view.setUint32(4,36+n*2,true);str(8,'WAVE');str(12,'fmt ');
+  view.setUint32(16,16,true);view.setUint16(20,1,true);view.setUint16(22,1,true);
+  view.setUint32(24,rate,true);view.setUint32(28,rate*2,true);view.setUint16(32,2,true);
+  view.setUint16(34,16,true);str(36,'data');view.setUint32(40,n*2,true);
+  for(let i=0;i<n;i++){const t=i/rate,env=Math.min(1,t/.006,(duration-t)/.025)*Math.exp(-2*t/duration);
+    view.setInt16(44+i*2,Math.round(32767*.36*env*Math.sin(2*Math.PI*freq*t)),true)}
+  let binary='';for(let i=0;i<bytes.length;i+=8192)binary+=String.fromCharCode(...bytes.subarray(i,i+8192));
+  const url='data:audio/wav;base64,'+btoa(binary);tones.set(key,url);return url;
+}
+function audio(){
+  if(!sound)return;
+  try{if(appleMobile&&navigator.audioSession)navigator.audioSession.type='playback'}catch{}
+  try{if(appleMobile&&typeof Audio==='function'){media??=new Audio();media.preload='auto';return}}catch{}
+  prepareContext();
+}
+function prepareContext(){
+  try{
+    if(!ctx||ctx.state==='closed'){const C=window.AudioContext||window.webkitAudioContext;if(C)ctx=new C()}
+    if(ctx&&ctx.state!=='running')ctx.resume().catch(()=>{});
+  }catch{}
+}
+function oscillator(freq,duration,signal){
+  if(!sound||signal!==lastSignal)return;
+  prepareContext();const current=ctx,requested=Date.now();if(!current)return;
+  const play=()=>{if(!sound||signal!==lastSignal||Date.now()-requested>750||current.state!=='running')return;
+    try{const osc=current.createOscillator(),gain=current.createGain(),t=current.currentTime;
+      osc.frequency.value=freq;gain.gain.setValueAtTime(.22,t);gain.gain.exponentialRampToValueAtTime(.001,t+duration);
+      osc.connect(gain);gain.connect(current.destination);osc.start(t);osc.stop(t+duration)}catch{}
+  };
+  if(current.state==='running')play();else current.resume().then(play).catch(()=>{});
+}
+function beep(freq=880,duration=.18){
+  if(!sound)return;
+  const signal=++lastSignal;
+  if(appleMobile&&typeof Audio==='function'){
+    try{
+      audio();const src=toneURL(freq,duration);
+      if(media.src!==src)media.src=src;else media.currentTime=0;
+      const result=media.play();if(result&&result.catch)result.catch(()=>oscillator(freq,duration,signal));return;
+    }catch{}
+  }
+  oscillator(freq,duration,signal);
+}
+function stopAudio(){lastSignal++;try{media?.pause()}catch{}}
 async function keepAwake(){if(!running||wake||!navigator.wakeLock)return;try{const w=await navigator.wakeLock.request('screen');if(!running){await w.release();return}wake=w;w.addEventListener('release',()=>{if(wake===w)wake=null})}catch{}}
 function releaseWake(){if(wake){wake.release().catch(()=>{});wake=null}}
 function settings(){const locked=started&&idx<seq.length;$('ratio').disabled=locked;$('ratio').value=effort;$('ratio').style.setProperty('--split',((effort-5)/50*100)+'%');$('effortText').innerHTML=effort+'<span>s</span>';$('restText').innerHTML=(60-effort)+'<span>s</span>';document.querySelectorAll('[data-effort]').forEach(b=>{b.disabled=locked;b.classList.toggle('active',Number(b.dataset.effort)===effort);b.setAttribute('aria-pressed',String(Number(b.dataset.effort)===effort))});document.querySelectorAll('[data-rounds]').forEach(b=>{b.disabled=locked;const selected=Number(b.dataset.rounds)===rounds;b.classList.toggle('active',selected);b.setAttribute('aria-pressed',String(selected))});$('work-duration').textContent=(rounds*10)+' min';$('session-summary').textContent=(totalTime()/60)+' min · '+(mode==='mobility'?mobility.length:10+rounds*10)+' exercices';$('settings-note').textContent=locked?'Réinitialise la séance pour modifier les réglages.':'Tes réglages sont enregistrés sur cet appareil.'}
@@ -62,7 +115,7 @@ function updateRounds(n){if(started&&idx<seq.length||![1,2,3].includes(n))return
 document.querySelectorAll('[data-rounds]').forEach(b=>b.onclick=()=>updateRounds(Number(b.dataset.rounds)));
 $('ratio').oninput=e=>updateEffort(Number(e.target.value));document.querySelectorAll('[data-effort]').forEach(b=>b.onclick=()=>updateEffort(Number(b.dataset.effort)));
 function soundLabel(){$('sound').textContent=sound?'Son activé':'Son coupé';$('sound').setAttribute('aria-pressed',String(sound));$('sound').setAttribute('aria-label',sound?'Désactiver les signaux sonores':'Activer les signaux sonores')}
-$('sound').onclick=()=>{sound=!sound;save('renforcement.sound',sound);soundLabel();if(sound){audio();beep(720)}};
+$('sound').onclick=()=>{sound=!sound;save('renforcement.sound',sound);soundLabel();if(sound){audio();beep(720)}else{stopAudio();try{if(navigator.audioSession)navigator.audioSession.type='auto'}catch{}}};
 function setMode(next){
   if(mode===next)return true;
   if(started&&idx<seq.length&&!confirm('Changer de routine et arrêter la séance en cours ?'))return false;
@@ -88,4 +141,4 @@ function showTab(tab){
 }
 document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>setMode(b.dataset.mode));
 document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){tick();keepAwake()}});build();reset();soundLabel();setInterval(tick,100);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){if(running)audio();tick();keepAwake()}});build();reset();soundLabel();setInterval(tick,100);
