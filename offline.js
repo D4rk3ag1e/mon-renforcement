@@ -16,7 +16,7 @@
    try{sw.controller.postMessage({type:'OFFLINE_CHECK'},[ch.port2])}catch{clearTimeout(timer);resolve(null)}
   });
   if(n!==attempt)return;
-  if(result?.version==='2'&&result.ready){
+  if(result?.version==='3'&&result.ready){
    set(navigator.onLine?'✓ Hors connexion prêt — tu peux tester en mode avion.':'✓ Hors connexion — tes séances restent enregistrées.');
   }else{
    set(navigator.onLine?'Mode hors connexion pas encore prêt. Laisse l’application ouverte, puis rouvre-la si nécessaire.':'Hors connexion — cache non vérifié.');
