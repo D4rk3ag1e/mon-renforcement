@@ -3,13 +3,13 @@
 const $=id=>document.getElementById(id);
 const HOST='https://intervals.icu', REDIRECT='https://d4rk3ag1e.github.io/mon-renforcement/';
 const START='2026-12-31T06:42:00Z', OLDEST='2026-12-31';
-const KEY='renforcement.icu.readonly.v1', FLOW='renforcement.icu.pkce.v1', CLIENT='renforcement.icu.client.v1';
+const KEY='renforcement.icu.readonly.v1', FLOW='renforcement.icu.pkce.v1', CLIENT_ID='3130';
 const read=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}};
 const put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch{return false}};
 const del=k=>{try{localStorage.removeItem(k)}catch{}};
 const status=t=>{$('icu-status').textContent=t};
 let conn=read(KEY), generation=0, busy=false, lastFetch=0, runs=[];
-const validClient=v=>typeof v==='string'&&/^[\w.-]{1,128}$/.test(v);
+const validClient=v=>v===CLIENT_ID;
 if(!conn||typeof conn.token!=='string'||!conn.token||!validClient(conn.client))conn=null;
 const fmt=(n,d=0)=>Number(n).toLocaleString('fr-FR',{maximumFractionDigits:d});
 const num=v=>v===null||v===''||v===undefined?null:Number.isFinite(+v)&&+v>=0?+v:null;
@@ -63,13 +63,13 @@ async function refresh(force=false){
  finally{busy=false}
 }
 async function authorize(e){
- e.preventDefault();const client=$('icu-client').value.trim();
+ e.preventDefault();const client=CLIENT_ID;
  if(!validClient(client)){status('Saisis le Client ID public de ton application Intervals.icu.');return}
  if(!navigator.onLine){status('Connexion Internet requise.');return}
  if(!crypto.subtle){status('Autorisation disponible uniquement sur HTTPS.');return}
  const verifier=random(),state=random();
  const challenge=b64url(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(verifier))));
- if(!put(FLOW,{client,verifier,state,created:Date.now()})||!put(CLIENT,client)){status('Stockage local indisponible : autorisation annulée.');return}
+ if(!put(FLOW,{client,verifier,state,created:Date.now()})){status('Stockage local indisponible : autorisation annulée.');return}
  const p=new URLSearchParams({client_id:client,redirect_uri:REDIRECT,scope:'ACTIVITY:READ',state,code_challenge:challenge,code_challenge_method:'S256',response_type:'code'});
  location.assign(HOST+'/oauth/authorize?'+p);
 }
@@ -105,7 +105,6 @@ async function disconnect(){
 }
 $('icu-setup').addEventListener('submit',e=>authorize(e).catch(()=>status('Autorisation impossible. Réessaie.')));
 $('icu-refresh').addEventListener('click',()=>refresh(true));$('icu-disconnect').addEventListener('click',disconnect);
-const saved=read(CLIENT);if(validClient(saved))$('icu-client').value=saved;
 display();status(conn?'Connexion enregistrée sur cet appareil.':'Connecte ton compte pour afficher les nouvelles sorties.');
 callback().then(handled=>{if(!handled&&conn)refresh()});
 window.addEventListener('pageshow',()=>refresh());window.addEventListener('online',()=>refresh(true));
