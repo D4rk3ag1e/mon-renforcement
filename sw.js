@@ -1,8 +1,8 @@
 'use strict';
 const PREFIX='mon-renforcement:'+self.registration.scope+':';
-const VERSION='2',CACHE=PREFIX+VERSION;
+const VERSION='3',CACHE=PREFIX+VERSION;
 const shell=new URL('./index.html',self.registration.scope).href;
-const ASSETS=['./index.html','./style.css?v=4','./plan.js?v=4','./app.js?v=4','./backup.js?v=4','./offline.js?v=2','./manifest.json','./icon-192.png','./icon-512.png'];
+const ASSETS=['./index.html','./style.css?v=4','./plan.js?v=4','./app.js?v=5','./backup.js?v=4','./offline.js?v=3','./manifest.json','./icon-192.png','./icon-512.png'];
 const URLS=ASSETS.map(p=>new URL(p,self.registration.scope).href);
 self.addEventListener('install',event=>event.waitUntil((async()=>{
  const cache=await caches.open(CACHE);
