@@ -66,9 +66,9 @@
 <section class="plan-card" aria-label="Courses Suunto">
 <div class="section-head"><h2>Courses Suunto</h2><span>via Intervals.icu</span></div>
 <p class="backup-copy">Uniquement les sorties course et trail enregistrées depuis le 31/12/2026 à 7 h 42 (Paris). Actualisation automatique à l’ouverture avec Internet ; tes séances manuelles restent séparées.</p>
-<form id="icu-setup"><label for="icu-client" class="backup-copy">Client ID public de ton application Intervals.icu</label><input id="icu-client" type="text" autocapitalize="off" autocomplete="off" spellcheck="false" maxlength="128" placeholder="Client ID (pas de clé secrète)" required style="width:100%;margin:8px 0;padding:12px;border-radius:10px">
+<form id="icu-setup"><p class="backup-copy">Autorise Mon renforcement à lire les activités de ton compte Intervals.icu.</p><input id="icu-client" type="hidden" value="3130">
 <div class="backup-actions"><button type="submit" class="save-btn">Connecter Intervals.icu</button></div>
-<p class="backup-copy"><a href="https://intervals.icu/settings/connections?services=suunto" target="_blank" rel="noopener noreferrer">Connecter Suunto à Intervals.icu</a> · <a href="https://intervals.icu/oauth/apply" target="_blank" rel="noopener noreferrer">Créer une application</a></p>
+<p class="backup-copy"><a href="https://intervals.icu/settings/connections?services=suunto" target="_blank" rel="noopener noreferrer">Connecter Suunto à Intervals.icu</a></p>
 </form>
 <div id="icu-controls" hidden><div class="backup-actions"><button type="button" class="save-btn" id="icu-refresh">Actualiser</button><button type="button" id="icu-disconnect">Déconnecter</button></div></div>
 <p id="icu-status" class="backup-copy" role="status" aria-live="polite"></p><strong id="icu-stats"></strong><div id="icu-runs"></div>
@@ -84,5 +84,5 @@
 </section>
 <p class="footnote">Tes données restent sur ton appareil : aucune synchronisation automatique avec iCloud. L’export CSV sert au suivi ; la sauvegarde JSON sert à restaurer l’application.</p>
 </section>
-</main><script src="plan.js?v=4"></script><script src="app.js?v=5"></script><script src="backup.js?v=4"></script><script src="intervals.js?v=1"></script><script src="offline.js?v=4"></script>
+</main><script src="plan.js?v=4"></script><script src="app.js?v=5"></script><script src="backup.js?v=4"></script><script src="intervals.js?v=2"></script><script src="offline.js?v=5"></script>
 </body></html>
