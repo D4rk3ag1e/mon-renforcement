@@ -1,8 +1,8 @@
 'use strict';
 const PREFIX='mon-renforcement:'+self.registration.scope+':';
-const VERSION='3',CACHE=PREFIX+VERSION;
+const VERSION='4',CACHE=PREFIX+VERSION;
 const shell=new URL('./index.html',self.registration.scope).href;
-const ASSETS=['./index.html','./style.css?v=4','./plan.js?v=4','./app.js?v=5','./backup.js?v=4','./offline.js?v=3','./manifest.json','./icon-192.png','./icon-512.png'];
+const ASSETS=['./index.html','./style.css?v=4','./plan.js?v=4','./app.js?v=5','./backup.js?v=4','./offline.js?v=4','./intervals.js?v=1','./manifest.json','./icon-192.png','./icon-512.png'];
 const URLS=ASSETS.map(p=>new URL(p,self.registration.scope).href);
 self.addEventListener('install',event=>event.waitUntil((async()=>{
  const cache=await caches.open(CACHE);
@@ -28,6 +28,8 @@ self.addEventListener('fetch',event=>{
  const prototypePath=new URL('./lit-escamotable',self.registration.scope).pathname;
  if(u.pathname===prototypePath||u.pathname.startsWith(prototypePath+'/'))return;
  if(req.mode==='navigate'){
+  const root=new URL(self.registration.scope).pathname;
+  if(u.pathname!==root&&u.pathname!==new URL('./index.html',self.registration.scope).pathname)return;
   event.respondWith((async()=>{
    const cache=await caches.open(CACHE);
    const saved=await cache.match(shell);
