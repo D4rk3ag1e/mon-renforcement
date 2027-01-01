@@ -1,14 +1,14 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Lit escamotable · Cadre mobile V5.3</title><style>
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Lit escamotable · Cadre mobile V5.4</title><style>
 :root{color-scheme:light;--ink:#20343c;--muted:#61747d;--accent:#176c69;--bg:#f6f5ef;--line:#dbe2dd;--paper:#fffefa}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}main{max-width:1180px;margin:auto;padding:16px clamp(12px,3vw,30px) 25px}header{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin:10px 0 15px}h1{font-size:clamp(25px,4.4vw,36px);line-height:1.12;margin:3px 0 5px;letter-spacing:-.04em}a{color:var(--accent);font-weight:750}.eyebrow{font-size:10px;font-weight:800;letter-spacing:.15em;color:var(--accent)}p{margin:0}.subtitle{font-size:13px;color:var(--muted)}.version{background:#e5eeea;color:var(--accent);font-size:12px;font-weight:750;padding:7px 11px;border-radius:20px;white-space:nowrap}.layout{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:14px;align-items:start}.scene{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:16px;background:#e8eee9;height:clamp(370px,65vh,700px)}canvas{width:100%;height:100%;display:block;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}.badge{position:absolute;left:10px;top:10px;background:#fffff4de;padding:7px 10px;border-radius:8px;font-size:12px;font-weight:800;pointer-events:none}.tools{position:absolute;right:9px;top:9px;display:grid;gap:6px}.tools button{background:#fffdf8ee;width:42px;height:40px;font-size:19px;padding:0}.hint{position:absolute;bottom:9px;left:9px;right:9px;padding:8px 10px;background:#fffefbe8;color:#526771;border-radius:8px;font-size:12px;pointer-events:none}.panel{padding:14px;background:var(--paper);border:1px solid var(--line);border-radius:16px;display:grid;gap:13px}.panel h2{font-size:15px;margin:0}.group{display:grid;gap:7px}.group h3{margin:0;font-size:12px;letter-spacing:.03em;text-transform:uppercase;color:var(--muted)}button,select{min-height:42px;border-radius:9px;border:1px solid #cbd6d1;background:#fffefa;color:var(--ink);font:inherit;font-weight:700;cursor:pointer}button[aria-pressed=true]{background:var(--accent);color:white;border-color:var(--accent)}button:focus-visible,input:focus-visible,select:focus-visible,canvas:focus-visible{outline:3px solid #30a49b;outline-offset:2px}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}.grid button{font-size:12px;padding:6px}.toggle{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:650}.toggle input{accent-color:var(--accent);width:18px;height:18px}select{width:100%;padding:7px;font-size:13px}input[type=range]{width:100%;accent-color:var(--accent)}.warn{border:1px solid #e8c994;background:#fff5e3;border-radius:10px;padding:10px;font-size:12px}.warn.danger{background:#ffebe6;border-color:#e4a494;color:#85382d}.dims{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}.dim{background:#f1f3ed;padding:8px;border-radius:8px}.dim strong{display:block;font-size:17px}.dim small{font-size:11px;color:var(--muted)}.legend{display:flex;flex-wrap:wrap;gap:9px;margin:12px 0;font-size:11px;color:var(--muted)}.legend span{display:inline-flex;align-items:center;gap:5px}.dot{width:12px;height:12px;border-radius:3px;border:1px solid #0002}.detail{border:1px solid var(--line);padding:14px;border-radius:12px;background:var(--paper);margin-top:14px}.detail h2{margin:0 0 8px;font-size:17px}.detail p{font-size:13px;margin:6px 0}.err{position:absolute;inset:0;display:none;align-items:center;justify-content:center;text-align:center;padding:24px;background:#f4f3ee;color:#7b3b27}footer{font-size:11px;color:var(--muted);margin:12px 0}@media(max-width:780px){main{padding:11px}.layout{grid-template-columns:1fr;gap:10px}.scene{height:clamp(330px,49vh,520px)}.panel{gap:10px;padding:11px}.grid{grid-template-columns:repeat(3,1fr)}.dims{grid-template-columns:repeat(4,1fr)}.dim{padding:6px}.dim strong{font-size:14px}.dim small{font-size:9px}.tools button{width:38px;height:36px}header{margin:8px 0 10px}.hint{font-size:10px}}
-</style></head><body><main><a href="./index.html">← Maquette générale</a><header><div><div class="eyebrow">ATELIER · MONTAGE DÉTAILLÉ</div><h1>Cadre mobile 3D</h1><p class="subtitle">Cotes réelles de Julien · deux positions du matelas · sans vérins</p></div><div class="version">V5.3 · étude</div></header>
+</style></head><body><main><a href="./index.html">← Maquette générale</a><header><div><div class="eyebrow">ATELIER · MONTAGE DÉTAILLÉ</div><h1>Cadre mobile 3D</h1><p class="subtitle">Cotes réelles · hauteur du matelas réglable · sans vérins</p></div><div class="version">V5.4 · étude</div></header>
 <div class="layout"><section><div class="scene"><canvas id="scene" tabindex="0" aria-label="Modèle 3D interactif du cadre mobile. Glisser pour tourner, pincement pour zoomer, deux doigts pour déplacer, flèches du clavier pour tourner."></canvas><div id="err" class="err"></div><div class="badge" id="focusLabel">Vue complète · 3/4</div><div class="tools"><button id="plus" aria-label="Zoom avant">+</button><button id="minus" aria-label="Zoom arrière">−</button><button id="home" aria-label="Réinitialiser">↻</button></div><div class="hint" id="hint">1 doigt : tourner · 2 doigts : zoomer/déplacer · molette : zoomer</div></div>
 <div class="legend"><span><i class="dot" style="background:#e8c287"></i>Longerons 18 × 150</span><span><i class="dot" style="background:#a98a5e"></i>T1/T2 32 × 70</span><span><i class="dot" style="background:#e3a34e"></i>Traverse haute / renforts</span><span><i class="dot" style="background:#536f79"></i>Rails / SKORVA</span><span><i class="dot" style="background:#f2dfb6"></i>Sommiers</span><span><i class="dot" style="background:#dcebed"></i>Matelas</span><span><i class="dot" style="background:#cb5b48"></i>Conflit à résoudre</span></div></section>
-<aside class="panel"><div class="group"><h2>1. Choisir la hauteur</h2><div class="grid" style="grid-template-columns:1fr 1fr"><button id="normal" aria-pressed="true">A · Rails à +60</button><button id="low" aria-pressed="false">B · Matelas à fleur</button></div><div class="warn" id="variantNote"></div></div>
+<aside class="panel"><div class="group"><h2>1. Hauteur du matelas</h2><label class="toggle" for="height">Dessus du matelas / bas du longeron <strong id="heightValue">300 mm</strong></label><input id="height" type="range" min="150" max="300" step="5" value="300" aria-label="Hauteur du dessus du matelas par rapport au bas des longerons"><div style="font-size:11px;color:var(--muted);display:flex;justify-content:space-between"><span>150 mm · à fleur</span><span>300 mm · initiale</span></div><div class="grid" style="grid-template-columns:1fr 1fr"><button id="lowerHeight" aria-label="Descendre de 5 mm">− 5 mm</button><button id="raiseHeight" aria-label="Monter de 5 mm">+ 5 mm</button></div><div class="warn" id="variantNote"></div></div>
 <div class="group"><h3>2. Liaison SKORVA</h3><select id="support" aria-label="Type de renfort"><option value="full">Traverse haute sapin 18 mm</option><option value="local">Renfort central local (principe)</option><option value="none">Sans renfort (comparaison)</option></select><p class="subtitle" id="supportNote"></p></div>
 <div class="group"><h3>3. Inspecter une zone</h3><div class="grid"><button data-focus="all" aria-pressed="true">Ensemble</button><button data-focus="head" aria-pressed="false">T1 · tête</button><button data-focus="foot" aria-pressed="false">T2 · pieds</button><button data-focus="rail" aria-pressed="false">Rail latéral</button><button data-focus="center" aria-pressed="false">Attache SKORVA</button><button data-focus="profile" aria-pressed="false">Profil de côté</button></div></div>
 <div class="group"><h3>4. Affichage</h3><label class="toggle"><input id="mattress" type="checkbox" checked>Matelas</label><label class="toggle"><input id="base" type="checkbox" checked>Sommiers</label><label class="toggle"><input id="metal" type="checkbox" checked>Rails et poutre SKORVA</label><label class="toggle"><input id="feet" type="checkbox" checked>Pieds (principe)</label><label class="toggle"><input id="fixed" type="checkbox">T5 fixe et articulation (schéma)</label><label class="toggle" for="explode">Éclaté vertical <span id="explodeValue">0 mm</span></label><input id="explode" type="range" min="0" max="200" value="0" step="10"></div>
-<div class="dims"><div class="dim"><strong>1 446</strong><small>mm largeur hors tout</small></div><div class="dim"><strong>1 410</strong><small>mm T1/T2 proposés</small></div><div class="dim"><strong id="bearingDim">+60</strong><small>mm appui relatif</small></div><div class="dim"><strong id="topDim">300</strong><small>mm dessus matelas</small></div></div></aside></div>
-<section class="detail"><h2>Pourquoi deux variantes ?</h2><p><strong>A. Rails +60 mm.</strong> Le sommier de 90 mm et le matelas de 150 mm donnent un dessus à +300 mm depuis le bas des longerons. Avec les trous SKORVA annoncés 50 mm sous le matelas, leurs centres se trouvent à +100 mm, soit 30 mm plus haut que T1/T2. Une traverse ou des renforts hauts à vérifier peuvent reprendre les attaches d'origine. Le dessus de la SKORVA et les surfaces d'appui des rails doivent affleurer.</p><p><strong>B. Matelas à fleur des longerons.</strong> Pour un dessus à +150 mm, il faudrait abaisser les surfaces d'appui à −90 mm, sous les longerons. La SKORVA descendrait à −150 mm en supposant 60 mm de haut. Avec les pieds et blocs de 162 mm, elle ne serait qu'à 12 mm du sol, et les rails n'auraient plus de support dans le bois existant. Cette variante est donc représentée comme <strong>impossible à monter en l'état</strong>, pas comme un plan de fabrication. Elle imposerait de revoir les longerons, les appuis et le pivot.</p><p><strong>Attention au passage du sommier :</strong> 1 985 mm dans 2 000 mm laisse seulement 15 mm en longueur. Deux traverses hautes de 18 mm à l'intérieur de cette longueur empiètent de 21 mm au total ; elles ne peuvent pas occuper le volume des sommiers. La scène matérialise ce conflit ; il faut vérifier l'encombrement des attaches réelles et envisager des renforts hors de cette zone ou revoir la longueur du cadre. Aucun trou définitif n'est donné.</p></section>
+<div class="dims"><div class="dim"><strong>1 446</strong><small>mm largeur hors tout</small></div><div class="dim"><strong>1 410</strong><small>mm T1/T2 proposés</small></div><div class="dim"><strong id="bearingDim">+60</strong><small>mm appui relatif</small></div><div class="dim"><strong id="topDim">300</strong><small>mm dessus matelas</small></div><div class="dim"><strong id="beamBottomDim">0</strong><small>mm bas SKORVA / longeron</small></div><div class="dim"><strong>300</strong><small>mm SKORVA → matelas</small></div><div class="dim"><strong id="floorDim">162</strong><small>mm SKORVA / sol (théo.)</small></div><div class="dim"><strong id="holeDim">+100</strong><small>mm axe trou frontal</small></div></div></aside></div>
+<section class="detail"><h2>Pourquoi abaisser les rails ne réduit pas l’épaisseur totale ?</h2><p><strong>Le paquet SKORVA + sommier + matelas reste à 300 mm :</strong> 60 + 90 + 150. Le curseur fait coulisser cet ensemble verticalement par rapport au bois ; ce qui est gagné au-dessus est perdu au-dessous. En fermeture, l’épaisseur reste 300 mm et l’encombrement réel dépend aussi de l’axe, des pieds et des ferrures. La garde au sol affichée suppose le bas du longeron à 162 mm du sol, sans quincaillerie supplémentaire.</p><p><strong>A. Rails +60 mm.</strong> Le sommier de 90 mm et le matelas de 150 mm donnent un dessus à +300 mm depuis le bas des longerons. Avec les trous SKORVA annoncés 50 mm sous le matelas, leurs centres se trouvent à +100 mm, soit 30 mm plus haut que T1/T2. Une traverse ou des renforts hauts à vérifier peuvent reprendre les attaches d'origine. Le dessus de la SKORVA et les surfaces d'appui des rails doivent affleurer.</p><p><strong>B. Matelas à fleur des longerons.</strong> Pour un dessus à +150 mm, il faudrait abaisser les surfaces d'appui à −90 mm, sous les longerons. La SKORVA descendrait à −150 mm en supposant 60 mm de haut. Avec les pieds et blocs de 162 mm, elle ne serait qu'à 12 mm du sol, et les rails n'auraient plus de support dans le bois existant. Cette variante est donc représentée comme <strong>impossible à monter en l'état</strong>, pas comme un plan de fabrication. Elle imposerait de revoir les longerons, les appuis et le pivot.</p><p><strong>Attention au passage du sommier :</strong> 1 985 mm dans 2 000 mm laisse seulement 15 mm en longueur. Deux traverses hautes de 18 mm à l'intérieur de cette longueur empiètent de 21 mm au total ; elles ne peuvent pas occuper le volume des sommiers. La scène matérialise ce conflit ; il faut vérifier l'encombrement des attaches réelles et envisager des renforts hors de cette zone ou revoir la longueur du cadre. Aucun trou définitif n'est donné.</p></section>
 <section class="detail"><h2>Cotes retenues</h2><p>Baie fixe mesurée : 1 534 mm en bas, 1 533 mm en haut, 2 186/2 187 mm de hauteur. Cadre : longerons 2 000 × 150 × 18 mm ; T1 et T2 1 410 × 70 × 32 mm proposés, jeu de 2 mm par côté après rails 3 mm et sommier 1 400 mm. Clair latéral théorique : 43,5 mm par côté au plus étroit. T5 1 532 mm candidat. Sommiers 1 400 × 1 985 mm mesurés, hauteur 90 mm supposée ; matelas 1 400 × 2 000 × 150 mm. Les axes, épaisseurs des attaches, positions de trous et profondeur de rail restent à vérifier.</p></section><footer>Maquette géométrique uniquement : ne valide ni charge, ni charnière, ni assemblage, ni ancrages, ni retenues du sommier/poutre/matelas, ni verrouillage du lit/pieds. Aucun vérin. Équerrage du caisson à confirmer (deux diagonales initialement différentes). Les éléments de support, attaches et pieds sont illustratifs. Ne pas percer les articulations ni utiliser le lit avant validation de la structure.</footer></main>
 <script>'use strict';
 (()=>{const canvas=document.getElementById('scene'),err=document.getElementById('err'),$=id=>document.getElementById(id);
@@ -28,18 +28,22 @@ function rod(a,b,r,color){const axis=norm(sub(b,a)),ref=Math.abs(axis[2])>.85?[0
 function ringX(x0,x1,y,z,ro,ri,c){const n=20;for(let i=0;i<n;i++){let t=i*2*Math.PI/n,u=(i+1)*2*Math.PI/n;const p=(x,r,v)=>[x,y+r*Math.cos(v),z+r*Math.sin(v)];for(const x of [x0,x1]){const a=p(x,ro,t),b=p(x,ro,u),d=p(x,ri,t),e=p(x,ri,u);tri(a,b,e,c);tri(a,e,d,c)}for(const r of [ro,ri]){const a=p(x0,r,t),b=p(x0,r,u),d=p(x1,r,t),e=p(x1,r,u);tri(a,b,e,c);tri(a,e,d,c)}}}
 
 const K={t1:[.66,.53,.37],pin:[.91,.76,.53],upper:[.89,.63,.29],red:[.79,.24,.17],base:[.95,.85,.67],silver:[.77,.82,.83],steel:[.28,.41,.46],mat:[.86,.94,.95],foot:[.43,.27,.15],pin2:[.78,.65,.45],fixed:[.56,.64,.58]};
-let variant='normal',focus='all',yaw=-.65,elev=.67,zoom=1,panR=0,panU=0,dirty=true,pointers=new Map();
+let focus='all',yaw=-.65,elev=.67,zoom=1,panR=0,panU=0,dirty=true,pointers=new Map();
 const labels={all:'Vue complète · 3/4',head:'T1 · jonction tête',foot:'T2 · jonction pieds',rail:'Rail latéral · appui',center:'SKORVA · attache centrale',profile:'Profil · superposition'};
 const notes={all:'1 doigt : tourner · 2 doigts : zoomer/déplacer · molette : zoomer',head:'T1 brun, traverse haute orange, équerres schématiques. Rouge = conflit.',foot:'T2 brun, renfort et bloc du pied illustratifs. Pas de gabarit.',rail:'Rail en L de 3 mm, aile de 35 mm supposée ; bois 18 mm.',center:'Attache IKEA symbolique. Mesurer sa géométrie et prévoir retenue verticale.',profile:'Observer les niveaux du rail, du sommier et du matelas.'};
 const posFocus={head:[-68,2,7],foot:[68,198,7],rail:[-68,100,6],center:[0,1.8,9]};
-function bearing(){return variant==='normal'?6:-9}
+function mattressTop(){return Number($('height').value)}
+function bearing(){return (mattressTop()-240)/10}
 function scene(){
  triangles=[];lines=[];bounds=[];
- const b=bearing(),e=Number($('explode').value)/10,low=variant==='low',wood=K.pin,metal=low?K.red:K.steel;
+ const b=bearing(),e=Number($('explode').value)/10,low=b<0,wood=K.pin,metal=low?K.red:K.steel;
  // Frame 141 cm clear, 144.6 cm outside, 200 cm long. All coordinates in centimeters.
  box(-72.3,-70.5,0,200,0,15,wood);box(70.5,72.3,0,200,0,15,wood);
  for(const [a,d] of [[0,3.2],[196.8,200]]){
   box(-70.5,70.5,a,d,0,7,K.t1);
+  // Mark the illustrative interference of the lower transverse member with the base rim.
+  const cz0=Math.max(0,b),cz1=Math.min(7,b+9);
+  if(cz1>cz0){const ya=a===0?.75:196.8,yb=a===0?3.2:199.25;box(-70,70,ya,yb,cz0,cz1,K.red);}
   // Local corner doublers; symbolic placements beneath the rail, not fastener layouts.
   for(const [l,r] of [[-70.5,-67.3],[67.3,70.5]]){
    const q=a===0?3.2:192.8,s=a===0?7.2:196.8;
@@ -47,13 +51,14 @@ function scene(){
    if($('metal').checked){box(l,r-0.09,q,q+.3,.5,4.5,K.steel);}
   }
  }
- if($('support').value!=='none'&&!low){
+ if($('support').value!=='none'){
   const full=$('support').value==='full',lx=full?-70.5:-4.5,rx=full?70.5:4.5;
   // Illustrative extra board, intentionally displays the known clash with both bed bases.
   box(lx,rx,0,1.8,7,15,K.upper);box(lx,rx,198.2,200,7,15,K.upper);
   // Mark the 10.5 mm overlap with the actual base ends.
   for(const [a,d] of [[.75,1.8],[198.2,199.25]]){
-   box(lx,rx,a,d,7,15,K.red,ident,true);
+   const z0=Math.max(7,b),z1=Math.min(15,b+9);
+   if(z1>z0)box(lx,rx,a,d,z0,z1,K.red,ident,true);
   }
  }
  if($('metal').checked){
@@ -64,7 +69,7 @@ function scene(){
    box(vl,vr,3.2,196.8,b-.3,b+3.2,metal);
   }
   // SKORVA telescopic section 70 x 60 mm, illustrative end clips. No holes.
-  box(-3.5,3.5,1.8,198.2,b-6,b,metal);box(-3.65,3.65,1.8,198.2,b-.35,b,low?K.red:K.silver);
+  box(-3.5,3.5,1.8,198.2,b-6,b,b<6?K.red:metal);box(-3.65,3.65,1.8,198.2,b-.35,b,low?K.red:K.silver);
   box(-2.8,2.8,90,160,b-6.15,b-5.8,low?K.red:K.silver);
   for(const [a,d] of [[1.8,2.1],[197.9,198.2]]){
    box(-4,4,a,d,b-1,b+5.0,low?K.red:K.silver);
@@ -124,24 +129,35 @@ function softwareDraw(w,h,right,up,view,centerR,centerU,halfW,halfH){
 }
 
 
+const signed=n=>n>0?'+'+n:n<0?'−'+(-n):'0';
 function refresh(){
- const low=variant==='low';$('normal').setAttribute('aria-pressed',String(!low));$('low').setAttribute('aria-pressed',String(low));
- $('variantNote').className='warn'+(low?' danger':'');$('variantNote').textContent=low?'Étude non réalisable en l’état : appui −90 mm, rails sans bois, SKORVA à −150 mm.':'Appui +60 mm ; sommet matelas +300 mm ; trous SKORVA à +100 mm. Les attaches sont à vérifier.';
- $('supportNote').textContent=low?'Le plan bas n’a pas d’appui compatible dans T1/T2.':$('support').value==='full'?'Orange : traverse haute ; rouge : 10,5 mm de conflit à chaque extrémité avec les sommiers.':'Le renfort local doit reprendre les attaches sans empiéter sur les sommiers ; géométrie à déterminer.';
- $('bearingDim').textContent=low?'−90':'+60';$('topDim').textContent=low?'150':'300';$('explodeValue').textContent=$('explode').value+' mm';
+ const top=mattressTop(),b=top-240,under=b-60,holes=top-200,floor=162+under;
+ $('heightValue').textContent=top+' mm';
+ $('variantNote').className='warn'+(b<0?' danger':'');
+ let messages=['Appui '+signed(b)+' mm ; axe frontal '+signed(holes)+' mm.'];
+ if(under<0)messages.push('SKORVA déborde de '+(-under)+' mm sous les longerons (garde au sol : '+floor+' mm hors ferrures).');
+ if(b<0)messages.push('Rail sous le longeron : support à reconcevoir.');
+ else messages.push('Vérifier le chevauchement avec T1/T2 et les attaches.');
+ if(holes>70)messages.push('L’axe frontal dépasse T1/T2 de '+(holes-70)+' mm.');
+ else if(holes<=0)messages.push('L’axe frontal n’est plus dans T1/T2.');
+ else messages.push('Axe dans la hauteur de T1/T2 : vérifier les bords et la fixation réelle.');
+ $('variantNote').textContent=messages.join(' ');
+ const upperOverlap=Math.min(150,b+90)>Math.max(70,b);
+ $('supportNote').textContent=$('support').value==='none'?'Sans renfort : l’attache et la reprise de charge restent à concevoir.':upperOverlap?'Orange : renfort haut ; rouge : chevauchement théorique de 10,5 mm à chaque bout avec les sommiers.':'Le renfort haut ne chevauche pas le sommier à cette hauteur ; vérifier la position de l’attache.';
+ $('bearingDim').textContent=signed(b);$('topDim').textContent=top;$('beamBottomDim').textContent=signed(under);$('floorDim').textContent=floor;$('holeDim').textContent=signed(holes);$('explodeValue').textContent=$('explode').value+' mm';
  $('focusLabel').textContent=labels[focus];$('hint').textContent=notes[focus];document.querySelectorAll('[data-focus]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.focus===focus)));dirty=true;
 }
 function setFocus(f){
  focus=f;zoom=1;panR=panU=0;
  if(f==='profile'){yaw=Math.PI/2;elev=.04;$('mattress').checked=true;$('base').checked=true;$('metal').checked=true;}
- else if(f==='head'||f==='center'){yaw=-2.45;elev=.65}
- else if(f==='foot'){yaw=.75;elev=.65}
- else if(f==='rail'){yaw=-1.9;elev=.48}
+ else if(f==='head'||f==='center'){yaw=.75;elev=.65}
+ else if(f==='foot'){yaw=-2.45;elev=.65}
+ else if(f==='rail'){yaw=1.35;elev=.48}
  else{yaw=-.65;elev=.67}
  if(['head','foot','rail','center'].includes(f)){$('mattress').checked=false;$('base').checked=false;$('metal').checked=true;}
  refresh();
 }
-$('normal').onclick=()=>{variant='normal';refresh()};$('low').onclick=()=>{variant='low';refresh()};
+$('height').oninput=refresh;$('lowerHeight').onclick=()=>{$('height').value=Math.max(150,mattressTop()-5);refresh()};$('raiseHeight').onclick=()=>{$('height').value=Math.min(300,mattressTop()+5);refresh()};
 document.querySelectorAll('[data-focus]').forEach(x=>x.onclick=()=>setFocus(x.dataset.focus));$('home').onclick=()=>setFocus('all');
 for(const id of ['support','mattress','base','metal','feet','fixed'])$(id).onchange=refresh;
 $('explode').oninput=refresh;
